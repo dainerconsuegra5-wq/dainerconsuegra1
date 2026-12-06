@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero de Solicitudes de Soporte</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Tablero de Solicitudes de Soporte</h1>
+      <p class="subtitle">Registra incidencias, filtra por estado y haz seguimiento de resolución.</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="panel form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Nueva solicitud</h2>
+      <form id="solicitud-form" novalidate>
+        <div class="form-group">
+          <label for="titulo-input">Título de la solicitud</label>
+          <input
+            type="text"
+            id="titulo-input"
+            name="titulo"
+            maxlength="60"
+            placeholder="Ej. Error al iniciar sesión (<portal>)"
+            autocomplete="off"
+          >
+          <small class="help-text">Entre 5 y 60 caracteres (sin contar espacios al inicio o final).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="prioridad-select">Prioridad</label>
+          <select id="prioridad-select" name="prioridad">
+            <option value="">Selecciona una prioridad</option>
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar solicitud</button>
+      </form>
+      <p id="form-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section class="panel board-section" aria-labelledby="board-heading">
+      <div class="board-toolbar">
+        <div>
+          <h2 id="board-heading">Solicitudes</h2>
+          <div class="counters" aria-label="Resumen de solicitudes">
+            <span class="counter-badge counter-pending">
+              Pendientes: <strong id="contador-pendientes">0</strong>
+            </span>
+            <span class="counter-badge counter-resolved">
+              Resueltas: <strong id="contador-resueltas">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="filtro-estado">Filtrar por estado</label>
+          <select id="filtro-estado" name="filtroEstado">
+            <option value="Todas">Todas</option>
+            <option value="Pendientes">Pendientes</option>
+            <option value="Resueltas">Resueltas</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="estado-region" class="status-announcement" role="status" aria-live="polite"></p>
+
+      <div id="solicitudes-lista" class="cards-grid" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

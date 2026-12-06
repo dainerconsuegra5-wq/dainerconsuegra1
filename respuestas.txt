@@ -1,0 +1,5 @@
+a. ¿Por qué debe volver a aplicarse el filtro al cambiar un estado?
+Porque al marcar una solicitud entre Pendiente y Resuelta, su estado deja de coincidir con el criterio del filtro activo (por ejemplo, si estás en Pendientes y resuelves una tarjeta, debe desaparecer de esa vista de inmediato). Reaplicar el filtro garantiza que la lista mostrada siempre sea coherente con el filtro seleccionado sin perder el filtro elegido ni alterar los contadores globales.
+
+b. ¿Cómo se evita que un título escrito por el usuario se interprete como HTML?
+Asignando el título mediante propiedades de texto plano como textContent en lugar de usar innerHTML. Con textContent, caracteres especiales como < y > se tratan estrictamente como texto literal y nunca se analizan ni ejecutan como etiquetas o scripts HTML.
